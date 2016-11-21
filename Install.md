@@ -89,12 +89,12 @@ Prepare your `/etc` repository.
 
 Set up your system configuration.
 
-	cd etc
-	ln -s ../share/zoneinfo/$TIMEZONE localtime
-	cat >>fstab <<EOF
+	ln -s ../share/zoneinfo/$TIMEZONE etc/localtime
+	cat >>etc/fstab <<EOF
 	/dev/$ROOTPART / ext4 rw,relatime 0 1
 	/dev/$BOOTPART /boot ext2 rw,relatime,noauto 0 0
 	EOF
+	touch var/log/lastlog
 
 Prepare for `chroot`.
 
