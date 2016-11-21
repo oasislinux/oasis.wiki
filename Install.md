@@ -116,6 +116,8 @@ Exit the chroot.
 
 Build/obtain a kernel. By convention, install it at `/boot/linux`.
 
+For a oasis-specific kernel build procedure, see [[Kernel]].
+
 ## Bootloader
 
 Feel free to install any bootloader you want.
