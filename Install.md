@@ -96,21 +96,9 @@ Set up your system configuration.
 	EOF
 	touch var/log/lastlog
 
-Prepare for `chroot`.
-
-	cd $ROOT
-	mount -o rbind /dev dev
-	mount -o bind /sys sys
-	mount -t proc none proc
-	chroot . /bin/ksh
-
-Set a root password.
-
-	passwd
-
-Exit the chroot.
-
-	exit
+The default root password is `oasis`. If you would like to choose something
+else before booting into the system, you should `chroot` into new filesystem
+and run `passwd`.
 
 ## Kernel
 
