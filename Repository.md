@@ -1,8 +1,8 @@
-# Pulling new updates from oasis build repository
+## Pulling new updates from oasis build repository
 
 	git pull
 
-# Managing externally built software
+## Managing externally built software
 
 Create a new staging directory in which to update the software contents. If you
 are adding new software, choose a new branch name, otherwise, use the existing
