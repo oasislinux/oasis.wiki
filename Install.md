@@ -50,6 +50,7 @@ mount any sub-filesystems you want at this time (for example, `/boot`).
 
 Next, configure `config.rc` to your liking.
 
+	cp config.def.rc config.rc
 	$EDITOR config.rc
 
 Generate the ninja build files.
