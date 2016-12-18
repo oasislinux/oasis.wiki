@@ -56,15 +56,6 @@ Generate the ninja build files.
 
 	rc ./setup.rc
 
-If the version of `file` on your host system is less than 5.29, you'll need to
-obtain a newer version. If you are not cross-compiling, you can just use the one
-from oasis.
-
-	ninja out/core/file/file
-	mkdir $HOME/bin
-	cp out/core/file/file $HOME/bin
-	PATH=$HOME/bin:$PATH
-
 Build oasis.
 
 	ninja commit
