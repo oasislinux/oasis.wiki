@@ -25,3 +25,18 @@ To delete a package instead, just commit the empty contents.
 Finally, merge the software into /.
 
 	git -C / merge --allow-unrelated someotherpackage
+
+## Pruning tree history
+
+If you recompile your system with different flags or compiler, or just gradually
+update packages over time, you may end up with a large root repository. To fix
+this, you can prune the history by making a new commit with the same tree as
+master, but with the branches we care about as direct parents. Then, mark the
+commits of those branches as shallow, and prune everything else.
+
+	cd /
+	commit=$(git commit-tree 'HEAD^{tree}' -m 'Prune tree' -p branch1 -p branch2)
+	git reset $commit
+	git show-ref -s branch1 branch2 > .git/shallow
+	git reflog expire --expire-unreachable=all --all
+	git gc --prune=all --aggressive
