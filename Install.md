@@ -76,9 +76,17 @@ You may want to include a toolchain.
 	git branch -t toolchain toolchain/master
 	git merge -Xours --allow-unrelated-histories toolchain
 
-Prepare your `/etc` repository.
+Prepare your `/etc` directory.
 
 	git clone --template src/oasis/template -c 'oasis.root=..' https://github.com/michaelforney/oasis-etc etc
+	curl -L https://github.com/michaelforney/oasis-etc/archive/master.tar.gz | zcat | pax -r -s ',^[^/]*,etc,'
+	./libexec/oasis/applyperms -d etc
+	rm etc/.perms
+
+It is possible to maintain your `/etc` directory with git just as `/` (set
+`oasis.root=..`), but this is not recommended since perp uses the VTX bit to
+keep track of active services, and merge conflicts or permission errors could
+have disastrous side-effects.
 
 Set up your system configuration.
 
