@@ -10,8 +10,8 @@ First, checkout the musl-cross-make sources.
 	git clone https://github.com/richfelker/musl-cross-make /src/musl-cross-make
 	cd /src/musl-cross-make
 
-Currently, you'll need to apply some patches to build with sbase and to build a
-native toolchain.
+Currently, you'll need to apply some patches to build kernel headers
+with sbase.
 
 	git pull --no-edit https://github.com/michaelforney/musl-cross-make
 
