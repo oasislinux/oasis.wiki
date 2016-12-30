@@ -22,7 +22,7 @@ A basic `config.mak` to build a static native toolchain might look like this.
 	NATIVE = 1
 	TARGET = x86_64-linux-musl
 	
-	HTTP_GET = curl -C - -L -o $(2) $(1)
+	HTTP_GET = curl -L -o $(2) $(1)
 	
 	COMMON_CONFIG += CC='cc -static --static'
 	COMMON_CONFIG += CXX='c++ -static --static'
