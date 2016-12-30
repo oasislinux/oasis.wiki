@@ -12,20 +12,20 @@ First, checkout the linux sources.
 	cd /src/linux
 	git checkout $TAG
 
-You'll need to apply some patches to remove the perl dependency, and fix the
-build with ksh and sbase.
+You'll need to apply some patches to remove the perl dependency, and fix
+the build with ksh and sbase.
 
 	git pull --no-edit https://github.com/michaelforney/linux
 
 # Configure
 
-If your toolchain does not support running dynamic executables, you need to set
-`HOSTCC` in your make invocations.
+If your toolchain does not support running dynamic executables, you need
+to set `HOSTCC` in your make invocations.
 
 	export MAKEFLAGS='HOSTCC=cc\ -static'
 
-Configure the kernel for your system. If you installed the ncurses library and
-headers, you should be able to use `make menuconfig`.
+Configure the kernel for your system. If you installed the ncurses
+library and headers, you should be able to use `make menuconfig`.
 
 # Build
 

@@ -16,14 +16,15 @@ On a Debian-based system, you'll need to install a few packages.
 	sudo apt install 9base bison curl git ninja-build pax
 	PATH=$PATH:/usr/lib/plan9/bin
 
-You'll also need a toolchain targeting musl libc. I recommend [musl-cross-make]
-if you want to build your own. If not, feel free to use my pre-built toolchain.
+You'll also need a toolchain targeting musl libc. I recommend
+[musl-cross-make] if you want to build your own. If not, feel free to
+use my pre-built toolchain.
 
 	git clone https://github.com/michaelforney/oasis-toolchain
 	PATH=$PATH:$PWD/oasis-toolchain/bin
 
-You should make sure that your git config has a set user and email (for applying
-patches).
+You should make sure that your git config has a set user and email (for
+applying patches).
 
 	git config --global user.name $MYNAME
 	git config --global user.email $MYEMAIL
@@ -32,8 +33,8 @@ patches).
 
 # Installation
 
-These instructions use some references to environment variables. You are meant
-to replace those with appropriate values for your system.
+These instructions use some references to environment variables. You are
+meant to replace those with appropriate values for your system.
 
 * `EDITOR`: Your text editor.
 * `DRIVE`: Your target disk device.
@@ -41,8 +42,9 @@ to replace those with appropriate values for your system.
 * `BOOTPART`: Your /boot partition device.
 * `TIMEZONE`: Your timezone.
 
-First, prepare a root directory for oasis. We'll call it `$ROOT`. You should
-mount any sub-filesystems you want at this time (for example, `/boot`).
+First, prepare a root directory for oasis. We'll call it `$ROOT`. You
+should mount any sub-filesystems you want at this time (for example,
+`/boot`).
 
 	cd $ROOT
 	git clone -c 'core.sharedRepository=group' https://github.com/michaelforney/oasis src/oasis
@@ -83,10 +85,10 @@ Prepare your `/etc` directory.
 	./libexec/oasis/applyperms -d etc
 	rm etc/.perms
 
-It is possible to maintain your `/etc` directory with git just as `/` (set
-`oasis.root=..`), but this is not recommended since perp uses the VTX bit to
-keep track of active services, and merge conflicts or permission errors could
-have disastrous side-effects.
+It is possible to maintain your `/etc` directory with git just as `/`
+(set `oasis.root=..`), but this is not recommended since perp uses the
+VTX bit to keep track of active services, and merge conflicts or
+permission errors could have disastrous side-effects.
 
 Set up your system configuration.
 
@@ -97,9 +99,9 @@ Set up your system configuration.
 	EOF
 	touch var/log/lastlog
 
-The default root password is `oasis`. If you would like to choose something
-else before booting into the system, you should `chroot` into new filesystem
-and run `passwd`.
+The default root password is `oasis`. If you would like to choose
+something else before booting into the system, you should `chroot` into
+new filesystem and run `passwd`.
 
 ## Kernel
 
@@ -113,9 +115,9 @@ Feel free to install any bootloader you want.
 
 ### syslinux
 
-syslinux is one option that is easy and convenient. You'll need a 32-bit libc in
-order to run the pre-built binaries. On Debian-based systems, this is in
-`libc6-i386`.
+syslinux is one option that is easy and convenient. You'll need a 32-bit
+libc in order to run the pre-built binaries. On Debian-based systems,
+this is in `libc6-i386`.
 
 	sudo apt install libc6-i386
 
@@ -140,8 +142,9 @@ For a BIOS system:
 
 ### efibootmgr
 
-If your system uses UEFI and you built your kernel with `CONFIG_EFI_STUB=y`, you
-can use `efibootmgr` to set up a new boot entry.
+If your system uses UEFI and you built your kernel with
+`CONFIG_EFI_STUB=y`, you can use `efibootmgr` to set up a new boot
+entry.
 
 	efibootmgr -c -d /dev/$DRIVE -p $BOOTPARTNUM -l /linux -L oasis "root=/dev/$BOOTPART init=/bin/sinit ro"
 

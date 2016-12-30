@@ -1,7 +1,7 @@
 ## Prerequisites
 
-To build a gcc/binutils toolchain with `musl-cross-make` from an oasis system,
-you'll need `make` as well as the core system.
+To build a gcc/binutils toolchain with `musl-cross-make` from an oasis
+system, you'll need `make` as well as the core system.
 
 ## Clone
 
@@ -48,7 +48,8 @@ A basic `config.mak` to build a static native toolchain might look like this.
 	MUSL_CONFIG += --disable-shared
 	COMMON_CONFIG += --disable-shared
 
-You should configure this to your needs as save as `config.mak` in the musl-cross-make repository.
+You should configure this to your needs as save as `config.mak` in the
+musl-cross-make repository.
 
 ## Build
 
@@ -56,11 +57,11 @@ You should configure this to your needs as save as `config.mak` in the musl-cros
 
 ## Install
 
-See [[Repository]] for details about merging external software into your root
-repository. By default, musl-cross-make installs to  `output`, so just choose
-that as your worktree name. If you previously merged the prebuilt
-`oasis-toolchain` repository, make sure you use the previously created
-`toolchain` branch so that the old toolchain files get deleted.
+See [[Repository]] for details about merging external software into your
+root repository. By default, musl-cross-make installs to  `output`, so
+just choose that as your worktree name. If you previously merged the
+prebuilt `oasis-toolchain` repository, make sure you use the previously
+created `toolchain` branch so that the old toolchain files get deleted.
 
 	make install
 
