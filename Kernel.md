@@ -1,7 +1,7 @@
 # Prerequisites
 
-To build a linux kernel from an oasis system, you'll need `devel/make` and
-`lang/python` as well as the core system. Normally, perl is required to build
+To build a linux kernel from an oasis system, you'll need `make` and
+`python` as well as the core system. Normally, perl is required to build
 linux, but we'll apply a patch to use python instead.
 
 # Clone

@@ -1,7 +1,7 @@
 ## Prerequisites
 
 To build a gcc/binutils toolchain with `musl-cross-make` from an oasis system,
-you'll need `devel/make` as well as the core system.
+you'll need `make` as well as the core system.
 
 ## Clone
 
