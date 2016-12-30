@@ -1,5 +1,11 @@
 ## Pulling new updates from oasis build repository
 
+If your build target repository is /, merge the updates.
+
+	git merge oasis
+
+Otherwise pull from your build target repository.
+
 	git pull
 
 ## Managing externally built software
