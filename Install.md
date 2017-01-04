@@ -103,10 +103,11 @@ Set up your system configuration.
 	touch var/log/lastlog
 
 Configure `/etc/rc.local` to do any necessary initialization for your
-system (e.g. keymap, networking).  This script runs during boot
-before starting `perp`.
+system (e.g. keymap, networking).  This script runs during boot before
+starting `perp`. You may also want to make changes to `/etc/profile`.
 
 	$EDITOR etc/rc.local
+	$EDITOR etc/profile
 
 The default root password is `oasis`. If you would like to choose
 something else before booting into the system, you should `chroot` into
