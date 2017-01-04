@@ -86,7 +86,7 @@ Prepare your `/etc` directory.
 
 	curl -L https://github.com/michaelforney/oasis-etc/archive/master.tar.gz | zcat | pax -r -s ',^oasis-etc-[^/]*,etc,'
 	./libexec/oasis/applyperms -d etc
-	rm etc/.perms
+	rm etc/.perms etc/LICENSE
 
 It is possible to maintain your `/etc` directory with git just as `/`
 (set `oasis.root=..`), but this is not recommended since perp uses the
