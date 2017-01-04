@@ -159,3 +159,7 @@ entry.
 	efibootmgr -c -d /dev/$DRIVE -p $BOOTPARTNUM -l /linux -L oasis "root=/dev/$BOOTPART init=/bin/sinit ro"
 
 You might also want to enable `efibootmgr` in your `config.rc`.
+
+## Initial setup
+
+Some common administration tasks are described in [[Administration]].
