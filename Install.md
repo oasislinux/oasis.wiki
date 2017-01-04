@@ -24,7 +24,7 @@ You'll also need a toolchain targeting musl libc. I recommend
 [musl-cross-make] if you want to build your own. If not, feel free to
 use my pre-built toolchain.
 
-	git clone https://github.com/michaelforney/oasis-toolchain
+	git clone '--depth=1' https://github.com/michaelforney/oasis-toolchain
 	PATH=$PATH:$PWD/oasis-toolchain/bin
 
 You should make sure that your git config has a set user and email (for
@@ -78,7 +78,7 @@ Prepare root repository.
 You may want to include a toolchain.
 
 	git remote add toolchain https://github.com/michaelforney/oasis-toolchain
-	git fetch toolchain --depth=1
+	git fetch toolchain '--depth=1'
 	git branch -t toolchain toolchain/master
 	git merge -Xours --allow-unrelated-histories toolchain
 
