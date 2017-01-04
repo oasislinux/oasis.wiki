@@ -2,11 +2,11 @@
 
 If your build target repository is /, merge the updates.
 
-	git merge oasis
+	git -C / merge oasis
 
 Otherwise pull from your build target repository.
 
-	git pull
+	git -C / pull
 
 ## Managing externally built software
 
