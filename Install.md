@@ -84,7 +84,6 @@ You may want to include a toolchain.
 
 Prepare your `/etc` directory.
 
-	git clone --template src/oasis/template -c 'oasis.root=..' https://github.com/michaelforney/oasis-etc etc
 	curl -L https://github.com/michaelforney/oasis-etc/archive/master.tar.gz | zcat | pax -r -s ',^[^/]*,etc,'
 	./libexec/oasis/applyperms -d etc
 	rm etc/.perms
