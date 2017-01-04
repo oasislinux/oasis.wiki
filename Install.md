@@ -80,7 +80,7 @@ You may want to include a toolchain.
 	git remote add toolchain https://github.com/michaelforney/oasis-toolchain
 	git fetch toolchain '--depth=1'
 	git branch -t toolchain toolchain/master
-	git merge -Xours --allow-unrelated-histories toolchain
+	git merge --allow-unrelated-histories toolchain
 
 Prepare your `/etc` directory.
 
