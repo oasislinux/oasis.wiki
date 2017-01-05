@@ -1,3 +1,3 @@
 Welcome to the oasis wiki!
 
-![Screenshot](oasis.png)
+![Screenshot](/michaelforney/oasis/wiki/oasis.png)
