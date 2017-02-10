@@ -22,7 +22,7 @@ A basic `config.mak` to build a static native toolchain might look like this.
 	NATIVE = 1
 	TARGET = x86_64-linux-musl
 	
-	HTTP_GET = curl -L -o $(2) $(1)
+	DL_CMD = curl -Lo
 	
 	COMMON_CONFIG += CC='cc -static --static'
 	COMMON_CONFIG += CXX='c++ -static --static'
@@ -34,7 +34,8 @@ A basic `config.mak` to build a static native toolchain might look like this.
 	COMMON_CONFIG += --build=$(TARGET)
 	COMMON_CONFIG += --with-build-sysroot=/
 	COMMON_CONFIG += --disable-nls
-	COMMON_CONFIG += --with-debug-prefix-map=$(PWD)=
+	COMMON_CONFIG += --enable-deterministic-archives
+	COMMON_CONFIG += --with-debug-prefix-map=$(CURDIR)=
 	
 	GCC_CONFIG += --with-native-system-header-dir=/include
 	GCC_CONFIG += --disable-bootstrap
@@ -44,9 +45,9 @@ A basic `config.mak` to build a static native toolchain might look like this.
 	
 	KERNEL_VARS += HOSTCC='cc -static'
 	
-	# static toolchain
-	MUSL_CONFIG += --disable-shared
+	# only static
 	COMMON_CONFIG += --disable-shared
+	MUSL_CONFIG += --disable-shared
 
 You should configure this to your needs as save as `config.mak` in the
 musl-cross-make repository.
