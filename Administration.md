@@ -16,3 +16,10 @@ First, generate host keys, then activate the `sshd` service.
 
 	ssh-keygen -A
 	perpctl A sshd
+
+## Changing keyboard layout in velox
+
+	cat >> ~/.profile <<EOF
+	export XKB_DEFAULT_LAYOUT=$LAYOUT
+	export XKB_DEFAULT_VARIANT=$VARIANT
+	EOF
