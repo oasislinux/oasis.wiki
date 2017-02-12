@@ -40,11 +40,11 @@ applying patches).
 These instructions use some references to environment variables. You are
 meant to replace those with appropriate values for your system.
 
-* `EDITOR`: Your text editor.
-* `DRIVE`: Your target disk device.
-* `ROOTPART`: Your / partition device.
-* `BOOTPART`: Your /boot partition device.
-* `TIMEZONE`: Your timezone.
+* `EDITOR`: Your text editor (e.g. `vim`).
+* `DRIVE`: Your target disk device (e.g. `sda`).
+* `ROOTPART`: Your / partition device (e.g. `sda2`).
+* `BOOTPART`: Your /boot partition device (e.g. `sda1`).
+* `TIMEZONE`: Your timezone (e.g. `US/Pacific`).
 
 First, prepare a root directory for oasis. We'll call it `$ROOT`. You
 should mount any sub-filesystems you want at this time (for example,
