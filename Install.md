@@ -1,4 +1,4 @@
-# Prerequisites
+## Prerequisites
 
 To build oasis, you need a POSIX system with following tools:
 
@@ -35,7 +35,7 @@ applying patches).
 
 [musl-cross-make]: https://github.com/richfelker/musl-cross-make
 
-# Installation
+## Installation
 
 These instructions use some references to environment variables. You are
 meant to replace those with appropriate values for your system.
