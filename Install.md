@@ -45,10 +45,10 @@ meant to replace those with appropriate values for your system.
 * `ROOTPART`: Your / partition device (e.g. `sda2`).
 * `BOOTPART`: Your /boot partition device (e.g. `sda1`).
 * `TIMEZONE`: Your timezone (e.g. `US/Pacific`).
+* `ROOT`: Mounted root filesystem for target.
 
-First, prepare a root directory for oasis. We'll call it `$ROOT`. You
-should mount any sub-filesystems you want at this time (for example,
-`/boot`).
+First, prepare a root directory for oasis at `$ROOT`. You should
+mount any sub-filesystems you want at this time (for example, `/boot`).
 
 	cd $ROOT
 	git clone -c 'core.sharedRepository=group' https://github.com/michaelforney/oasis src/oasis
