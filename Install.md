@@ -84,7 +84,8 @@ You may want to include a toolchain.
 
 Prepare your `/etc` directory.
 
-	curl -L https://github.com/michaelforney/oasis-etc/archive/master.tar.gz | zcat | pax -r -s ',^oasis-etc-[^/]*,etc,'
+	(cd /tmp && curl -LO https://github.com/michaelforney/oasis-etc/archive/master.tar.gz)
+	zcat /tmp/master.tar.gz | pax -r -s ',^oasis-etc-[^/]*,etc,'
 	./libexec/oasis/applyperms -d etc
 	rm etc/.perms
 
