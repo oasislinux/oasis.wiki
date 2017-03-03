@@ -86,7 +86,7 @@ Prepare your `/etc` directory.
 
 	(cd /tmp && curl -LO https://github.com/michaelforney/oasis-etc/archive/master.tar.gz)
 	zcat /tmp/master.tar.gz | pax -r -s ',^oasis-etc-[^/]*,etc,'
-	./libexec/oasis/applyperms -d etc
+	./libexec/applyperms -d etc
 	rm etc/.perms
 
 It is possible to maintain your `/etc` directory with git just as `/`
