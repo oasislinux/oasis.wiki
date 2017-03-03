@@ -126,30 +126,28 @@ Feel free to install any bootloader you want.
 
 ### syslinux
 
-syslinux is one option that is easy and convenient. You'll need a 32-bit
-libc in order to run the pre-built binaries. On Debian-based systems,
-this is in `libc6-i386`.
+syslinux is one option that is easy and convenient. On Debian-based
+systems, you can install `extlinux`.
 
-	sudo apt install libc6-i386
+	sudo apt install extlinux
 
 For a BIOS system:
 
-	cd /tmp
-	curl -O https://www.kernel.org/pub/linux/utils/boot/syslinux/syslinux-6.03.tar.gz
-	zcat syslinux-6.03.tar.gz | pax -r
 	mkdir $ROOT/boot/syslinux
-	find syslinux-6.03/bios -name '*.c32' -exec cp {} $ROOT/boot/syslinux ';'
-	syslinux-6.03/bios/extlinux/extlinux --install $ROOT/boot/syslinux
-	dd if=syslinux-6.03/bios/mbr/mbr.bin of=/dev/$DRIVE bs=440
+	extlinux --install $ROOT/boot/syslinux
+	dd if=/usr/lib/EXTLINUX/mbr.bin of=/dev/$DRIVE bs=440
 	cat >$ROOT/boot/syslinux/syslinux.cfg <<EOF
 	PROMPT 1
 	TIMEOUT 50
 	DEFAULT oasis
-
+	
 	LABEL oasis
 		LINUX ../linux
 		APPEND root=/dev/$ROOTPART init=/bin/sinit ro
 	EOF
+
+On an oasis system, if installed, `mbr.bin` can be found at
+`/lib/syslinux/bios/mbr.bin`.
 
 ### efibootmgr
 
