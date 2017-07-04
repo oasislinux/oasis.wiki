@@ -1,8 +1,11 @@
 ## Prerequisites
 
-To build a linux kernel from an oasis system, you'll need `make` and
-`python` as well as the core system. Normally, perl is required to build
-linux, but we'll apply a patch to use python instead.
+To build a linux kernel from an oasis system, you'll need `make` as well
+as the core system.
+
+Additionally, if you intend to enable `CONFIG_OID_REGISTRY`, you'll also
+need `python`. Normally, perl is required to build the OID registry, but
+we'll apply a patch to use python instead.
 
 ## Clone
 
@@ -13,7 +16,7 @@ First, checkout the linux sources.
 	git checkout $TAG
 
 You'll need to apply some patches to remove the perl dependency, and fix
-the build with ksh and sbase.
+the build with sbase.
 
 	git pull --no-edit https://github.com/michaelforney/linux
 
