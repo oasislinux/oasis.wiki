@@ -125,7 +125,7 @@ the new filesystem and run `passwd`.
 
 Build/obtain a kernel. By convention, install it at `/boot/linux`.
 
-For a oasis-specific kernel build procedure, see [[Kernel]].
+For an oasis-specific kernel build procedure, see [[Kernel]].
 
 ## Bootloader
 
@@ -155,6 +155,8 @@ For a BIOS system:
 
 On an oasis system, if installed, `mbr.bin` can be found at
 `/lib/syslinux/bios/mbr.bin`.
+
+Don't forget to make sure your boot partition is marked bootable!
 
 ### efibootmgr
 
