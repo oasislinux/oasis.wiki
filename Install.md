@@ -52,12 +52,21 @@ mount any sub-filesystems you want at this time (for example, `/boot`).
 
 	cd $ROOT
 	git clone -c 'core.sharedRepository=group' https://github.com/michaelforney/oasis src/oasis
+	git init --template src/oasis/template
 	cd src/oasis
 
 Next, configure `config.rc` to your liking.
 
 	cp config.def.rc config.rc
 	$EDITOR config.rc
+
+Configure `config.ninja` to write objects to your root repository.
+
+	cat >config.ninja <<EOF
+	repo = ../..
+	repo_branch = oasis
+	repo_flags =
+	EOF
 
 Generate the ninja build files.
 
@@ -67,13 +76,11 @@ Build oasis.
 
 	ninja commit
 
-Prepare root repository.
+Merge built system into root repository.
 
 	cd $ROOT
-	git init --template src/oasis/template
-	git remote add local src/oasis/out/root.git
-	git fetch local
-	git checkout master
+	git merge oasis
+	./libexec/applyperms
 
 You may want to include a toolchain.
 
