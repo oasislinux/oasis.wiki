@@ -165,7 +165,7 @@ If your system uses UEFI and you built your kernel with
 `CONFIG_EFI_STUB=y`, you can use `efibootmgr` to set up a new boot
 entry.
 
-	efibootmgr -c -d /dev/$DRIVE -p $BOOTPARTNUM -l /linux -L oasis "root=/dev/$BOOTPART init=/bin/sinit ro"
+	efibootmgr -c -d /dev/$DRIVE -p $BOOTPARTNUM -l /linux -L oasis "root=/dev/$ROOTPART init=/bin/sinit ro"
 
 You might also want to enable `efibootmgr` in your `config.lua`.
 
