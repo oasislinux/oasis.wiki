@@ -7,13 +7,14 @@ To build oasis, you need a POSIX system with following tools:
 * curl
 * git
 * gzip (or compatible tool)
+* lua
 * ninja
 * rc (plan9-compatible)
 * zic
 
 On a Debian-based system, you'll need to install a few packages.
 
-	sudo apt install 9base bison curl git ninja-build pax
+	sudo apt install 9base bison curl git ninja-build lua5.2 pax
 	PATH=$PATH:/usr/lib/plan9/bin
 
 If you plan to build desktop components as well, you'll need a few more.
@@ -55,10 +56,10 @@ mount any sub-filesystems you want at this time (for example, `/boot`).
 	git init --template src/oasis/template
 	cd src/oasis
 
-Next, configure `config.rc` to your liking.
+Next, configure `config.lua` to your liking.
 
-	cp config.def.rc config.rc
-	$EDITOR config.rc
+	cp config.def.lua config.lua
+	$EDITOR config.lua
 
 Configure `config.ninja` to write objects to your root repository.
 
@@ -70,7 +71,7 @@ Configure `config.ninja` to write objects to your root repository.
 
 Generate the ninja build files.
 
-	rc ./setup.rc
+	lua setup.lua
 
 Build oasis.
 
@@ -166,7 +167,7 @@ entry.
 
 	efibootmgr -c -d /dev/$DRIVE -p $BOOTPARTNUM -l /linux -L oasis "root=/dev/$BOOTPART init=/bin/sinit ro"
 
-You might also want to enable `efibootmgr` in your `config.rc`.
+You might also want to enable `efibootmgr` in your `config.lua`.
 
 ## Initial setup
 
