@@ -61,13 +61,15 @@ Next, configure `config.lua` to your liking.
 	cp config.def.lua config.lua
 	$EDITOR config.lua
 
-Configure `config.ninja` to write objects to your root repository.
+A typical install involves writing filesystem objects to your `/` repository, so
+make sure to update the `repo` table in `config.lua` accordingly.
 
-	cat >config.ninja <<EOF
-	repo = ../..
-	repo_branch = oasis
-	repo_flags =
-	EOF
+	repo={
+		path='../..',
+		flags='',
+		tag='tree',
+		branch='oasis',
+	}
 
 Generate the ninja build files.
 
