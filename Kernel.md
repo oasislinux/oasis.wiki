@@ -3,10 +3,6 @@
 To build a linux kernel from an oasis system, you'll need `make`, `flex`,
 as well as the core system.
 
-Additionally, if you intend to enable `CONFIG_OID_REGISTRY`, you'll also
-need `python`. Normally, perl is required to build the OID registry, but
-we'll apply a patch to use python instead.
-
 ## Clone
 
 First, checkout the linux sources.
