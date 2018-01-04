@@ -3,6 +3,9 @@
 To build a linux kernel from an oasis system, you'll need `make`, `flex`,
 as well as the core system.
 
+If you enable `CONFIG_UNWINDER_ORC`, you will also need to install the libelf
+library and headers.
+
 ## Clone
 
 First, checkout the linux sources.
