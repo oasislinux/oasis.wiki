@@ -9,13 +9,11 @@ To build oasis, you need a POSIX system with following tools:
 * gzip (or compatible tool)
 * lua
 * ninja
-* rc (plan9-compatible)
 * zic
 
 On a Debian-based system, you'll need to install a few packages.
 
-	sudo apt install 9base bison curl git ninja-build lua5.2 pax
-	PATH=$PATH:/usr/lib/plan9/bin
+	sudo apt install bison curl git ninja-build lua5.2 pax
 
 If you plan to build desktop components as well, you'll need a few more.
 
