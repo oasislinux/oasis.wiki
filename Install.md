@@ -80,15 +80,17 @@ Build oasis.
 Merge built system into root repository.
 
 	cd $ROOT
-	git merge oasis
+	git config branch.master.remote .
+	git config branch.master.merge oasis
+	git merge
 	./libexec/applyperms
 
 You may want to include a toolchain.
 
 	git remote add toolchain https://github.com/michaelforney/oasis-toolchain
 	git fetch toolchain '--depth=1'
-	git branch -t toolchain toolchain/master
-	git merge --allow-unrelated-histories toolchain
+	git config --add branch.master.merge toolchain/master
+	git merge --allow-unrelated-histories
 
 Prepare your `/etc` directory.
 
