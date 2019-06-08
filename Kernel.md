@@ -17,7 +17,7 @@ First, checkout the linux sources.
 You'll need to apply some patches to remove the perl dependency, and fix
 the build with sbase.
 
-	git pull --no-edit https://github.com/michaelforney/linux
+	git pull --no-edit https://github.com/oasislinux/linux
 
 ## Configure
 
