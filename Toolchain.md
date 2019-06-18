@@ -13,7 +13,7 @@ First, checkout the musl-cross-make sources.
 Currently, you'll need to apply some patches to build kernel headers
 with sbase.
 
-	git pull --no-edit https://github.com/michaelforney/musl-cross-make
+	git pull --no-edit https://github.com/oasislinux/musl-cross-make
 
 ## Configure
 
