@@ -94,8 +94,8 @@ You may want to include a toolchain.
 
 Prepare your `/etc` directory.
 
-	(cd /tmp && curl -LO https://github.com/michaelforney/oasis-etc/archive/master.tar.gz)
-	zcat /tmp/master.tar.gz | pax -r -s ',^oasis-etc-[^/]*,etc,'
+	(cd /tmp && curl -LO https://github.com/oasislinux/etc/archive/master.tar.gz)
+	zcat /tmp/master.tar.gz | pax -r -s ',^etc-[^/]*,etc,'
 	./libexec/applyperms -d etc
 	rm etc/.perms
 
