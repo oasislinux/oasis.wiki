@@ -25,16 +25,21 @@ a few tweaks are needed to get it to bootstrap and function correctly.
 
 ```sh
 doas env groupsprog='id -Gn' FGREP='/bin/grep -F' EGREP='/bin/grep -E' TOUCH_FLAGS= \
-	./bootstrap/bootstrap --prefix /pkg --varbase /var --sysconfdir /etc --prefer-pkgsrc yes --mk-fragment - <<EOF
+	./bootstrap/bootstrap --prefix /pkg --prefer-pkgsrc yes --mk-fragment - <<EOF
+MACHINE_GNU_PLATFORM=	x86_64-unknown-linux-musl
 BUILDLINK_TRANSFORM=	rm:-lbsd
 COMPILER_INCLUDE_DIRS=	/include
 LIBABISUFFIX=
 ROOT_CMD=		doas sh -c
 TOOLS_PLATFORM.bash=
+TOOLS_PLATFORM.lex=	/bin/lex
 TOOLS_PLATFORM.flex=	/bin/flex
 TOOLS_PLATFORM.gm4=
 TOOLS_PLATFORM.gsed=
+TOOLS_PLATFORM.m4=	/bin/m4
 TOOLS_PLATFORM.ninja=	/bin/samu
+TOOLS_PLATFORM.patch=	/bin/patch
+TOOLS_PLATFORM.pax=	/bin/pax
 TOOLS_PLATFORM.sed=	/bin/sed
 TOUCH_FLAGS=
 EOF
@@ -42,6 +47,9 @@ EOF
 
 Here is an explanation for the purpose of the various make variables:
 
+- `MACHINE_GNU_PLATFORM`: Otherwise, this gets set to
+  `x86_64-unknown-linux`, which gets canonicalized as
+  `x86_64-unknown-linux-gnu`.
 - `BUILDLINK_TRANSFORM`: Some X11 packages include `<bsd/stdlib.h>`
   based on the presence of `libbsd.a`. We don't have this header,
   so instead, pretend that `libbsd.a` doesn't exist.
