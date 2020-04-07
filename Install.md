@@ -20,11 +20,12 @@ If you plan to build desktop components as well, you'll need a few more.
 	sudo apt install libwayland-dev libpng-dev
 
 You'll also need a toolchain targeting musl libc. I recommend
-[musl-cross-make] if you want to build your own. If not, feel free to
-use my pre-built toolchain.
+[musl-cross-make] if you want to build your own. If not, you can
+grab one from musl.cc.
 
-	git clone '--depth=1' https://github.com/michaelforney/oasis-toolchain
-	PATH=$PATH:$PWD/oasis-toolchain/bin
+	curl -O http://musl.cc/x86_64-linux-musl-cross.tgz
+	zcat x86_64-linux-musl-cross.tgz | pax -r
+	PATH=$PATH:$PWD/x86_64-linux-musl-cross/bin
 
 You should make sure that your git config has a set user and email (for
 applying patches).
