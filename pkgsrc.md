@@ -27,7 +27,7 @@ a few tweaks are needed to get it to bootstrap and function correctly.
 doas env groupsprog='id -Gn' FGREP='/bin/grep -F' EGREP='/bin/grep -E' TOUCH_FLAGS= \
 	./bootstrap/bootstrap --prefix /pkg --prefer-pkgsrc yes --mk-fragment - <<EOF
 MACHINE_GNU_PLATFORM=	x86_64-unknown-linux-musl
-BUILDLINK_TRANSFORM=	rm:-lbsd
+BUILDLINK_TRANSFORM+=	rm:-lbsd
 COMPILER_INCLUDE_DIRS=	/include
 LIBABISUFFIX=
 ROOT_CMD=		doas sh -c
