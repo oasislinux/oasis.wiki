@@ -15,9 +15,10 @@ On a Debian-based system, you'll need to install a few packages.
 
 	sudo apt install bison curl git ninja-build lua5.2 pax
 
-If you plan to build desktop components as well, you'll need a few more.
+If you plan to build desktop and multimedia components as well,
+you'll need a few more.
 
-	sudo apt install libwayland-dev libpng-dev
+	sudo apt install libwayland-dev libpng-dev nasm
 
 You'll also need a toolchain targeting musl libc. I recommend
 [musl-cross-make] if you want to build your own. If not, you can
