@@ -52,7 +52,7 @@ First, prepare a root directory for oasis at `$ROOT`. You should
 mount any sub-filesystems you want at this time (for example, `/boot`).
 
 	cd $ROOT
-	git clone -c 'core.sharedRepository=group' https://github.com/michaelforney/oasis src/oasis
+	git clone -c 'core.sharedRepository=group' https://github.com/oasislinux/oasis.git src/oasis
 	git init --template src/oasis/template
 	cd src/oasis
 
@@ -89,7 +89,7 @@ Merge built system into root repository.
 
 You may want to include a toolchain.
 
-	git remote add toolchain https://github.com/michaelforney/oasis-toolchain
+	git remote add toolchain https://github.com/oasislinux/toolchain.git
 	git fetch toolchain '--depth=1'
 	git config --add branch.master.merge toolchain/master
 	git merge --allow-unrelated-histories
