@@ -28,6 +28,11 @@ grab one from musl.cc.
 	zcat x86_64-linux-musl-cross.tgz | pax -r
 	PATH=$PATH:$PWD/x86_64-linux-musl-cross/bin
 
+If you build your own toolchain with musl-cross-make, I suggest
+adding `GCC_CONFIG += --enable-default-pie` to your `config.mak`
+so that musl can be linked into static PIE binaries, since the
+default oasis `config.lua` uses `-static-pie`.
+
 You should make sure that your git config has a set user and email (for
 applying patches).
 
@@ -60,6 +65,11 @@ Next, configure `config.lua` to your liking.
 
 	cp config.def.lua config.lua
 	$EDITOR config.lua
+
+Make sure to adjust `target.cflags` and `target.ldflags` according
+to the toolchain you are using. In particular, use `-static` instead
+of `-static-pie` in your `target.ldflags` if your toolchain doesn't
+support it.
 
 A typical install involves writing filesystem objects to your `/` repository, so
 make sure to update the `repo` table in `config.lua` accordingly.
