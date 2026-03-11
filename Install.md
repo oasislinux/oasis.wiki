@@ -22,11 +22,14 @@ you'll need a few more.
 
 You'll also need a toolchain targeting musl libc. I recommend
 [musl-cross-make] if you want to build your own. If not, you can
-grab one from musl.cc.
+grab one from [skarnet.org/toolchains] or [musl.cc].
 
-	curl -O http://musl.cc/x86_64-linux-musl-cross.tgz
-	zcat x86_64-linux-musl-cross.tgz | pax -r
-	PATH=$PATH:$PWD/x86_64-linux-musl-cross/bin
+	curl -O https://skarnet.org/toolchains/cross/x86_64-linux-musl_pc-15.2.0.tar.xz
+	zcat x86_64-linux-musl_pc-15.2.0.tar.xz | pax -r
+	PATH=$PATH:$PWD/x86_64-linux-musl_pc-15.2.0/bin
+
+[skarnet.org/toolchains]: https://skarnet.org/toolchains/
+[musl.cc]: https://musl.cc/
 
 If you build your own toolchain with musl-cross-make, I suggest
 adding `GCC_CONFIG += --enable-default-pie` to your `config.mak`
