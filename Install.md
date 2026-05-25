@@ -22,12 +22,14 @@ you'll need a few more.
 
 You'll also need a toolchain targeting musl libc. I recommend
 [musl-cross-make] if you want to build your own. If not, you can
-grab one from [skarnet.org/toolchains] or [musl.cc].
+grab a prebuilt one available at [oasislinux/musl-cross-make],
+[skarnet.org/toolchains], or [musl.cc].
 
-	curl -O https://skarnet.org/toolchains/cross/x86_64-linux-musl_pc-15.2.0.tar.xz
-	zcat x86_64-linux-musl_pc-15.2.0.tar.xz | pax -r
-	PATH=$PATH:$PWD/x86_64-linux-musl_pc-15.2.0/bin
+	curl -LO https://github.com/oasislinux/musl-cross-make/releases/latest/download/toolchain-x86_64_x86_64-linux-musl.tar.zst
+	zstd -dc toolchain-x86_64_x86_64-linux-musl.tar.zst | pax -r
+	PATH=$PATH:$PWD/toolchain-x86_64/bin
 
+[oasislinux/musl-cross-make]: https://github.com/oasislinux/musl-cross-make/releases
 [skarnet.org/toolchains]: https://skarnet.org/toolchains/
 [musl.cc]: https://musl.cc/
 
